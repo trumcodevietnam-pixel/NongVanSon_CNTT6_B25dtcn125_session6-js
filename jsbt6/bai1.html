@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let listName = "Quý, Nam, Lan, Hùng, Nam";
+      let students = listName.split(", ");
+      console.log("Mảng students:", students);
+      students.reverse();
+      console.log("Mảng sau khi đảo ngược:", students);
+      if (students.includes("Lan")) {
+        console.log("Tên Lan tồn tại trong mảng");
+        // có làm thay đổi mảng
+      } else {
+        console.log("Tên Lan không tồn tại trong mảng");
+      }
+      let firstIndexNam = students.indexOf("Nam");
+      console.log("Vị trí (index) đầu tiên của 'Nam' là:", firstIndexNam);
+    </script>
+  </body>
+</html>

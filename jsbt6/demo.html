@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miniproject</title>
+  </head>
+  <body>
+    <script>
+      // ====== KHO SÁCH BAN ĐẦU ======
+      let libraries = ["Toán", "Văn", "Anh"];
+      // ====== ĐĂNG NHẬP ======
+      let count = 0;
+      let success = false;
+      while (count < 3) {
+        let user = prompt("Nhập tài khoản:");
+        let pass = prompt("Nhập mật khẩu:");
+        if (user === "admin" && pass === "12345") {
+          alert("Đăng nhập thành công!");
+          success = true;
+          break;
+        } else {
+          count++;
+          alert("Sai! Còn " + (3 - count) + " lần thử");
+        }
+      }
+      if (success === false) {
+        alert("Tài khoản đã bị khóa!");
+      } else {
+        // ====== MENU ======
+        let choice;
+        do {
+          choice = prompt(
+            "===== QUẢN LÝ THƯ VIỆN =====\n" +
+              "1. Nhập thêm lô sách mới\n" +
+              "2. Hiển thị danh sách sách\n" +
+              "3. Tìm kiếm sách\n" +
+              "4. Cập nhật tên sách\n" +
+              "5. Xóa sách\n" +
+              "6. Đảo ngược thứ tự kệ sách\n" +
+              "7. Nhập kho từ nguồn khác\n" +
+              "8. Thoát",
+          );
+          switch (choice) {
+            // ===== 1. NHẬP LÔ SÁCH =====
+            case "1":
+              let bookInput = prompt("Nhập các sách, cách nhau bởi dấu phẩy:");
+              let bookArray = bookInput.split(",");
+              let newBooks = [];
+              for (let i = 0; i < bookArray.length; i++) {
+                let bookName = bookArray[i].trim();
+                if (bookName !== "") {
+                  newBooks.push(bookName);
+                }
+              }
+              libraries = libraries.concat(newBooks);
+              alert("Đã thêm " + newBooks.length + " sách!");
+              break;
+            // ===== 2. HIỂN THỊ DANH SÁCH =====
+            case "2":
+              console.log("===== DANH SÁCH SÁCH =====");
+              for (let i = 0; i < libraries.length; i++) {
+                console.log(i + 1 + ". " + libraries[i]);
+              }
+              break;
+            // ===== 3. TÌM KIẾM SÁCH =====
+            case "3":
+              let searchName = prompt("Nhập tên sách cần tìm:");
+              let found = false;
+              for (let i = 0; i < libraries.length; i++) {
+                if (libraries[i] === searchName) {
+                  alert("Sách tìm thấy ở vị trí index: " + i);
+                  found = true;
+                  break;
+                }
+              }
+              if (found === false) {
+                alert("Không tìm thấy sách!");
+              }
+              break;
+            // ===== 4. CẬP NHẬT TÊN SÁCH =====
+            case "4":
+              let oldName = prompt("Nhập tên sách cần sửa:");
+              let updated = false;
+              for (let i = 0; i < libraries.length; i++) {
+                if (libraries[i] === oldName) {
+                  let newName = prompt("Nhập tên mới:");
+                  libraries[i] = newName;
+                  alert("Cập nhật thành công!");
+                  updated = true;
+                  break;
+                }
+              }
+              if (updated === false) {
+                alert("Không tìm thấy sách!");
+              }
+              break;
+            // ===== 5. XÓA SÁCH =====
+            case "5":
+              let deleteName = prompt("Nhập tên sách cần xóa:");
+              let deleted = false;
+              for (let i = 0; i < libraries.length; i++) {
+                if (libraries[i] === deleteName) {
+                  libraries.splice(i, 1);
+                  alert("Đã xóa sách!");
+                  deleted = true;
+                  break;
+                }
+              }
+              if (deleted === false) {
+                alert("Không tìm thấy sách!");
+              }
+              break;
+            // ===== 6. ĐẢO NGƯỢC DANH SÁCH =====
+            case "6":
+              libraries.reverse();
+              console.log("===== DANH SÁCH SAU KHI ĐẢO =====");
+              let index = 0;
+              for (let book of libraries) {
+                console.log("Index " + index + ": " + book);
+                index++;
+              }
+              break;
+            // ===== 7. GỘP KHO TỪ CHI NHÁNH =====
+            case "7":
+              let branchBooks = ["Sách Kỹ Năng", "Truyện Tranh"];
+              libraries = libraries.concat(branchBooks);
+              alert("Đã gộp kho sách thành công!");
+              break;
+            case "8":
+              alert("Hẹn gặp lại!");
+              break;
+            default:
+              alert("Lựa chọn không hợp lệ!");
+          }
+        } while (choice !== "8");
+      }
+    </script>
+  </body>
+</html>

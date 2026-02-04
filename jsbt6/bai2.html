@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let price = [100, 200, 300, 400];
+      for (const element of price) {
+        console.log("Giá trị trực tiếp:", element);
+      }
+      for (let index in price) {
+        console.log(price[index]);
+      }
+      let sum = 0;
+      for (let i = 0; i < price.length; i++) {
+        if (i % 2 === 0) {
+          sum += price[i];
+        }
+      }
+      console.log("Tổng các phần tử ở vị trí chẵn là:", sum);
+    </script>
+  </body>
+</html>
